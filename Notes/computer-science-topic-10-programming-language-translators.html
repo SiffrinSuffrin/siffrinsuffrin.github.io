@@ -1,0 +1,107 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><!-- InstanceBegin template="/Templates/Page.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!-- InstanceBeginEditable name="doctitle" -->
+<title>siffrinsuffr.in - Computer Science Topic 10 - Programming Language Translators</title>
+<!-- InstanceEndEditable -->
+<!-- InstanceBeginEditable name="head" -->
+<style type="text/css">
+#notebody table { border-collapse: collapse; margin: 1em 0; }
+#notebody th, #notebody td { border: 1px solid #FFF; padding: 4px 8px; }
+#notebody img { max-width: 100%; }
+.missing { color: #888; border-bottom: 1px dashed #888; cursor: help; }
+mark { background-color: #FF0; color: #000; }
+</style>
+<!-- InstanceEndEditable -->
+<link href="../style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+	<div id="container"><h1 id="title"><span>T</span><span>h</span><span>e</span>
+    <span>S</span><span>i</span><span>f</span><span>f</span><span>z</span><span>o</span><span>n</span><span>e</span><span>.</span><span>.</span><span>.</span></h1></div>
+	<hr class="solid">
+<div id="Body Text"> 
+<!-- InstanceBeginEditable name="Body Text" --><p class="notenav"><a href="../index.html">Go Home...</a> | <a href="omniindex.html">Go To The Index...</a> | A-Level Computer Science / Module 2</p>
+<h1>Computer Science Topic 10 - Programming Language Translators</h1>
+<div id="notebody">
+<h1 id="assembler">Assembler</h1>
+<p>Assembly code is an extremely low level language, where one instruction approximately equals one machine code operation. The  exact machine code operations change depending on the computers instruction set (based on its hardware), so assembly will look different between different processors. Before it can be ran however, a program called an assembler must first convert it to machine code. The input is called the source code, the output is called the object code.</p>
+<h1 id="compiler">Compiler</h1>
+<p>A compiler is a program that turns a high level language, into machine code. Different hardware platforms often need different compilers, as the compiler has to be aware of the architecture of the target. Once compiled to object code, the object code can be ran without the compiler.</p>
+<h1 id="interpreter">Interpreter</h1>
+<p>The source code, as inputted, is translated and ran line by line (given the line has no errors). The trade-off is, as no object code is produced, the interpreter must ALWAYS be present to run the code.</p>
+<h1 id="bytecode">Bytecode</h1>
+<p>What happens when you merge a compiler and an interpreter? Bytecode. Programs are compiled to bytecode, then interpreted on the fly. The most common language this occurs in is Java, where programs are compiled to bytecode, where they can then be ran on any machine with a Java Virtual Machine (JVM), converting it into machine code. This makes Java platform independent (given the platform has a JVM), post-compilation.</p>
+<h1 id="pros-and-cons">Pros And Cons</h1>
+<table>
+<thead>
+<tr>
+<th>Compiler</th>
+<th>Interpreter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object code can be saved and ran without need to recompile</td>
+<td>Must recompile every run</td>
+</tr>
+<tr>
+<td>Executes quickly</td>
+<td>Executes slowly, interpretation done on every line</td>
+</tr>
+<tr>
+<td>Saved object code can be ran without compiler</td>
+<td>Translator must be present to run</td>
+</tr>
+<tr>
+<td>More secure, cannot be read in plain text as distributed object code</td>
+<td>Entire plaintext source must be read to run</td>
+</tr>
+<tr>
+<td>Compiles for a specific platform</td>
+<td>Can run on anything with an intepreter</td>
+</tr>
+<tr>
+<td>Recompiles take a long time</td>
+<td>No compile time</td>
+</tr>
+</tbody>
+</table>
+<h1 id="stages-of-compilation">Stages Of Compilation</h1>
+<p>Compilation is split into 3 stages, lexical, syntax, and generation/optimization.</p>
+<h1 id="lexical-analysis">Lexical Analysis</h1>
+<ul>
+<li>Spaces are removed</li>
+<li>Comments are removed</li>
+<li>Simple syntax checks performed</li>
+<li>All keywords replaced by their runtime representations, and identifiers (variables) replaced by pointers to an address in the symbol table</li>
+</ul>
+<h1 id="the-symbol-table">The Symbol Table</h1>
+<p>Contains entries for all keywords and identifiers. The table contains:</p>
+<ul>
+<li>The identifier/keyword</li>
+<li>The kind (var, array, procedure, etc)</li>
+<li>The type (int, float, chr, etc)</li>
+<li>The runtime address (in memory), or the value if it is a constant</li>
+<li>A pointer to information about the item</li>
+</ul>
+<h1 id="accessing-the-table">Accessing The Table</h1>
+<p>Look ups must be a high speed operation, due to the frequency of access in all stages of compilation. Therefore, a hash table is used, where the input is &quot;hashed&quot; to produce an array address. If a collision occurs the value is stored in the next free space.</p>
+<h1 id="syntax-semantic-analysis">Syntax/Semantic Analysis</h1>
+<p>Syntax analysis determines whether the sequence of tokens forms a valid sentence in the language, by expressing the language as a set of rules. Parsing is the process of applying the rules to check if it is valid, like using a stack to check bracket pairs are closed correctly. Arithmetic order is determined, and translated into a form (eg reverse Polish notation) that machine code can be more easily derived from. The semantics are also checked, as a syntactically correct program can still mean nothing. Examples are using undeclared variables, or using a real as a counter in a for loop.</p>
+<h1 id="code-generation-and-optimisation">Code Generation And Optimisation</h1>
+<p>At this stage, the machine code is generated. Redundant instruction sequences are removed, and replaced with equivalents that run faster (increasing compilation time instead!). These can sometimes cause issues, as code that <em>runs</em> the same is not code that <em>is</em> the same (like a loop to test speed by setting a variable repeatedly getting optimised into just setting it once).</p>
+<h1 id="linkers-and-loaders">Linkers And Loaders</h1>
+<p>Linkers add any external calls and subroutines addresses in the call and return functions. Loaders allow the code to be loaded anywhere in memory (given the code uses no absolute addressing).</p>
+<h1 id="libraries">Libraries</h1>
+<p>Libraries are ready-compiled, and can be simply called on and linked to. These are well checked, often come with the OS or language, and save the programmer from having to reinvent the wheel for the eighth time today.</p>
+</div>
+<!-- InstanceEndEditable -->
+    </div>    
+	<hr class="solid">
+    <div id="disclaimer">
+    <img src="../Media/amiga_friendly.gif" width="88" height="31" /><img src="../Media/sanehtml.gif" width="88" height="31" /><img src="../Media/anythingbut.gif" width="88" height="31" /><img src="../Media/anonymize.gif" width="88" height="31" /><img src="../Media/crackdesnow.gif" width="88" height="31" /><img src="../Media/apple_fatal_error.gif" width="88" height="31" /><img src="../Media/vocaloid.gif" width="88" height="31" /> <br> 
+Created with Adobe Dreamweaver CS4 (2002), hosted on Github Pages. This website is best viewed on Internet Explorer 8 or equivalent, with a 64KB/S or greater modem, and Jetbrains Mono, because it's the best font ever! </div>
+</body>
+<!-- InstanceEnd --></html>
