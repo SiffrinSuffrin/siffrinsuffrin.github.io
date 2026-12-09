@@ -28,7 +28,7 @@ mark { background-color: #FF0; color: #000; }
 <h1 id="web-forms">Web Forms</h1>
 <p>Web forms enable websites to collect user inputs, such as textboxes, checkboxes, or other. Inputs can be used to query a database, for example.</p>
 <h1 id="creating-a-web-form-using-basic-html-form-controls">Creating A Web Form Using Basic HTML Form Controls</h1>
-<p>A simple web form can be simply made with HTML, but will not have functionality until JS is added. Example HTML:</p>
+<p>A simple web form can be simply made with HTML (see <a href="computer-science-topic-24-html-and-css.html">Computer Science Topic 24 - HTML And CSS</a> for tags and structure), but will not have functionality until JS is added. Example HTML:</p>
 <pre><code>&lt;form action=&quot;process.php&quot; method=&quot;post&quot;&gt;
 	&lt;label&gt;Enter your email to register:&lt;/label&gt;
 	&lt;input type=&quot;text&quot; id=&quot;email&quot; value=&quot;&quot; size=&quot;40&quot;/&gt;
@@ -39,22 +39,22 @@ mark { background-color: #FF0; color: #000; }
 <h1 id="form-handling-with-submit-and-reset-actions">Form Handling With Submit And Reset Actions</h1>
 <p>The button type is specified as an attribute of the button. This provides some premade functionality in the case of submit and reset, resetting the form or submitting.</p>
 <h1 id="javascript">JavaScript</h1>
-<p>JS is a scripting language that uses Python/VB like constructs, AND IS NOT JAVA. IT'S A COMPLETELY DIFFERENT THING. DO NOT CALL IT JAVA IT'S NOT JAVA. It does use the same bytecode/Just In Time interpretation system though. They can be embedded with <code>&lt;script&gt;</code> tags.</p>
+<p>JS is a scripting language that uses Python/VB like constructs, AND IS NOT JAVA. IT'S A COMPLETELY DIFFERENT THING. DO NOT CALL IT JAVA IT'S NOT JAVA. It does use the same bytecode/Just In Time interpretation system though (see <a href="computer-science-topic-10-programming-language-translators.html">Computer Science Topic 10 - Programming Language Translators</a> for interpreters and JIT). They can be embedded with <code>&lt;script&gt;</code> tags.</p>
 <h1 id="input">Input</h1>
 <p>JS can be used to process input data on the client device, changing either the page, or sending data to the server. This is handy, because the local device can validate erroneous data, and some processing load can be taken off the server.</p>
 <h1 id="output">Output</h1>
-<p>JS can edit HTML elements, styling, editing, and moving them. It can also write directly to the webpage with <code>document.write</code>, or <code>alert()</code> to pop a message box.</p>
+<p>JS can edit HTML elements, styling, editing, and moving them. It can also write directly to the webpage with <code>document.write</code>, or <code>alert()</code> to pop a message box (the page itself is shown on the output devices in <a href="computer-science-topic-5-output-devices.html">Computer Science Topic 5 - Output Devices</a>).</p>
 <h1 id="using-js-to-control-webpage-functions">Using JS To Control Webpage Functions</h1>
-<p>HTML form elements are given IDs, so JS can reference them, Buttons have <code>onClick </code>attributes to execute JS functions when they are pressed.</p>
+<p>HTML form elements are given IDs, so JS can reference them (<code>document.getElementById(&quot;name&quot;)</code>, Buttons have <code>onClick</code> attributes to execute JS functions when they are pressed.</p>
 <h1 id="functions-and-variables">Functions And Variables</h1>
-<p>Functions are defined with {}, and called by name, like Python, ie:</p>
+<p>Functions are defined with {}, and called by name, like Python (see <a href="computer-science-topic-56-subroutines-and-recursion.html">Computer Science Topic 56 - Subroutines and recursion</a>), ie:</p>
 <pre><code>function example(){
 }
 example();
 </code></pre>
-<p>Variables are defined by just putting <code>var</code> in front. (<code>var hello = &quot;world&quot;;</code>) Decrements and increments can be done with ++ and --</p>
+<p>Variables are defined by just putting <code>var</code> in front. (<code>var hello = &quot;world&quot;;</code>, see <a href="computer-science-topic-28-primitive-data-types-binary-and-hexadecimal.html">Computer Science Topic 28 - Primitive Data Types, Binary and Hexadecimal</a> for data types) Decrements and increments can be done with ++ and --</p>
 <h1 id="validation">Validation</h1>
-<p>Validation routines are commonly built into webpages and ran locally on the client using JS, to prevent invalid requests being sent to the server.</p>
+<p>Validation routines are commonly built into webpages and ran locally on the client using JS, to prevent invalid requests being sent to the server. The checks are built from conditions, see <a href="computer-science-topic-54-selection.html">Computer Science Topic 54 - Selection</a>.</p>
 <h1 id="arrays-in-js">Arrays in JS</h1>
 <p>Just do a variable with square brackets. Like python. Again.</p>
 </div>
